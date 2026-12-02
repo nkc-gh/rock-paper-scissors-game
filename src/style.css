@@ -1,0 +1,232 @@
+/* Global layout and box sizing reset */
+* {
+    box-sizing: border-box; /* includes padding and borders in total element width and height */
+}
+
+html {
+    font-size: 16px;
+    color: white;
+}
+
+body {
+    background-color: black;
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: clamp(8px, 2dvh, 24px) clamp(8px, 2vw, 24px);
+    display: flex;
+    justify-content: center; /* centers game card horizontally */
+    align-items: center;     /* centers game card vertically */
+}
+
+/* Central game board card */
+.main-box {
+    background-color: #111010;
+    width: min(90vw, 1728px);
+    min-height: min(88dvh, 960px);
+    border: 2px solid red;
+    border-radius: 20px;
+    padding: clamp(12px, 2.5dvh, 32px) clamp(14px, 3.5vw, 56px);
+    display: grid;
+    grid-template-rows: repeat(6, auto);
+    align-content: space-evenly;
+    justify-items: stretch;
+    gap: clamp(6px, 1.4dvh, 18px);
+}
+
+/* Header title with responsive clamp scaling */
+.title {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    margin: 0;
+    font-size: clamp(1.25rem, min(5.8vw, 8.5dvh), 6rem); /* scales cleanly across width and height */
+    line-height: 1.05;
+    font-family: monospace;
+    word-spacing: clamp(2px, 1.5vw, 26px);
+}
+
+/* Row containing the clickable choice icons */
+.circle-row {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    padding: 0 clamp(4px, 4vw, 72px);
+    gap: clamp(10px, 3vw, 40px);
+    margin: 0;
+}
+
+/* Circular choice button wrappers */
+.circle {
+    border: 2px yellowgreen dashed;
+    width: clamp(68px, min(22vw, 23dvh), 240px);
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    transition: transform 0.2s ease; /* smooth hover and press animation */
+}
+
+@media (hover: hover) {
+    .circle:hover {
+        transform: scale(1.1); /* expands icon on hover */
+        cursor: pointer;
+    }
+
+    .reset:hover, .Final-Score:hover {
+        transform: scale(1.1);
+        cursor: pointer;
+        box-shadow: 0 10px 15px rgba(57, 56, 56, 0.4);
+    }
+}
+
+.circle:active {
+    transform: scale(0.90); /* provides click press feedback */
+}
+
+.circle img {
+    width: 72%;
+    height: 72%;
+    object-fit: contain;
+    display: block;
+}
+
+/* Score section headers and status message */
+.score {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    line-height: 1;
+    font-size: clamp(1.3rem, min(4vw, 5.8dvh), 4rem);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    color: rgba(0, 255, 255, 0.606);
+}
+
+.live-score-text {
+    display: block;
+    text-align: center;
+    font-family: cursive;
+    font-size: clamp(0.95rem, min(2.2vw, 2.8dvh), 1.5rem);
+    line-height: 1.3;
+    margin: 0;
+    padding: 0 8px;
+    color: rgb(230, 141, 33);
+}
+
+/* Scoreboard columns and divider line */
+.live-score {
+    display: grid;
+    grid-template-columns: 2fr auto 2fr;
+    justify-items: center;
+    align-items: center;
+    gap: clamp(12px, 3vw, 48px);
+}
+
+.you-score, .computer-score {
+    display: grid;
+    grid-template-rows: auto auto;
+    font-family: fantasy;
+    font-size: clamp(1.6rem, min(4vw, 6dvh), 4rem);
+}
+
+.line {
+    width: clamp(4px, 0.7vw, 10px);
+    height: clamp(56px, 16dvh, 190px);
+    background-color: white;
+    border-radius: 20px;
+}
+
+.you-score-number, .you-score-text,
+.computer-score-number, .computer-score-text {
+    margin: 0;
+    text-align: center;
+}
+
+.you-score-number, .computer-score-number {
+    line-height: 1;
+    margin-bottom: clamp(4px, 1.5dvh, 22px);
+}
+
+.you-score-text, .computer-score-text {
+    letter-spacing: clamp(1px, 0.2vw, 2px);
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    font-size: clamp(0.85rem, min(2.2vw, 3.2dvh), 2rem);
+}
+
+.you-score-text {
+    color: rgb(0, 255, 166);
+}
+
+.computer-score-text {
+    color: rgb(234, 0, 255);
+}
+
+/* Bottom action buttons: Reset and Final Score */
+.buttons {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(16px, 8vw, 140px);
+    padding: 0 clamp(8px, 4vw, 48px);
+}
+
+.reset:active, .Final-Score:active {
+    transform: scale(0.8);
+}
+
+.reset, .Final-Score {
+    font-size: clamp(0.95rem, min(2vw, 3.2dvh), 2rem);
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    border: 2px papayawhip solid;
+    border-radius: 10px;
+    letter-spacing: 1.5px;
+    padding: clamp(6px, 0.9dvh, 10px) clamp(14px, 2vw, 24px);
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.reset {
+    background-color: rgba(255, 0, 0, 0.749);
+}
+
+.Final-Score {
+    background-color: rgba(13, 255, 0, 0.749);
+}
+
+/* Dynamic text highlight classes injected from script.js */
+.draw, .comp-won, .you-won {
+    color: rgb(0, 238, 255);
+}
+
+/* Portrait / narrow screens: hug content cleanly instead of stretching vertically */
+@media (max-width: 768px), (max-aspect-ratio: 1 / 1) {
+    .main-box {
+        width: 92vw;
+        min-height: auto;
+        padding: clamp(18px, 3.5dvh, 36px) clamp(12px, 4vw, 28px);
+        gap: clamp(14px, 2.5dvh, 24px);
+    }
+
+    .circle-row {
+        padding: 0;
+        justify-content: space-evenly;
+    }
+}
+
+/* Very short landscape screens (e.g. mobile landscape) */
+@media (max-height: 450px) and (orientation: landscape) {
+    .main-box {
+        min-height: auto;
+        padding: 10px 20px;
+        gap: 6px;
+    }
+}
