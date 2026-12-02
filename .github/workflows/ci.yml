@@ -1,0 +1,58 @@
+name: CI - Quality & Responsive Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static-checks:
+    name: Static, Syntax & Asset Checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+
+      - name: Verify JavaScript syntax
+        run: node --check src/script.js
+
+      - name: Run static HTML, CSS, and asset integrity checks
+        run: node tests/static-check.mjs
+
+  responsive-e2e:
+    name: Headless Chrome Gameplay & Responsive Matrix
+    needs: static-checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+
+      - name: Verify Chrome binary is available
+        run: |
+          if ! command -v google-chrome >/dev/null 2>&1; then
+            echo "Chrome not found, installing Chromium..."
+            sudo apt-get update && sudo apt-get install -y chromium-browser
+          fi
+          google-chrome --version || chromium-browser --version
+
+      - name: Run gameplay & 15-viewport responsive tests
+        run: node tests/e2e-responsive.mjs
